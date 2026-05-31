@@ -1,0 +1,10 @@
+2024-01-15 10:30:00 INFO  [main] com.logsandbox.App - Application started successfully
+2024-01-15 10:30:05 WARN  [pool-1] com.logsandbox.db - Connection pool near capacity (85%)
+2024-01-15 10:30:12 ERROR [pool-1] com.logsandbox.api - Failed to process request: timeout after 30s
+2024-01-15 10:30:15 INFO  [http-nio] com.logsandbox.web - User admin logged in
+2024-01-15 10:30:20 ERROR [pool-1] com.logsandbox.api - Failed to process request: timeout after 30s
+2024-01-15 10:30:25 WARN  [scheduler] com.logsandbox.job - Report generation delayed
+2024-01-15 10:30:30 FATAL [main] com.logsandbox.core - OutOfMemoryError: Java heap space
+2024-01-15 10:30:35 INFO  [http-nio] com.logsandbox.web - Dashboard accessed
+2024-01-15 10:30:40 ERROR [pool-2] com.logsandbox.db - Query failed: connection refused
+2024-01-15 10:30:45 INFO  [http-nio] com.logsandbox.web - Log file uploaded: sample.log
