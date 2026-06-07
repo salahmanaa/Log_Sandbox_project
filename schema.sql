@@ -71,5 +71,7 @@ CREATE TABLE audit_logs (
 INSERT INTO users (username, email, password_hash, role) VALUES
 ('admin', 'admin@logsandbox.com', '$2a$10$BqxBnNBOkYNZ.0pVcy0UBejJ8l.0YQMt9Qxezzr8g/nTGlCTZs3uu', 'ADMIN'),
 ('analyste', 'analyst@logsandbox.com', '$2a$10$XXVwAGll66uWBL21NsmvWOBtyOD.kd/BTg9LDempdGisdRLlpDjCm', 'ANALYST'),
-('viewer', 'viewer@logsandbox.com', '$2a$10$IW/CrSSqz5zm7GnWEIUzA.przMEfyA14jm8b.53zxgTfxhqGQ/NmW', 'VIEWER')
+('viewer', 'viewer@logsandbox.com', '$2a$10$IW/CrSSqz5zm7GnWEIUzA.przMEfyA14jm8b.53zxgTfxhqGQ/NmW', 'VIEWER'),
+('user1', 'user1@logsandbox.com', '$2a$10$Ql8ZEUjEFHf.mIuuVy2z6eMoLZhFwmlARAK9skehur4dJi18lTCxS', 'VIEWER'),
+('user2', 'user2@logsandbox.com', '$2a$10$cMHsLhx65yVjx3lQrTNZDOonNDwZJDQoUL7OxT9gCpcmQpyzSrG/G', 'ANALYST')
 ON CONFLICT (username) DO NOTHING;

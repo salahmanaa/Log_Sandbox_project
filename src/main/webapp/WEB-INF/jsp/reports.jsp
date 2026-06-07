@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Outfit', sans-serif; }
+        .table-custom td { color: var(--text-main) !important; }
     </style>
 </head>
 <body>
@@ -81,9 +82,39 @@
                             </tr>
                         </thead>
                         <tbody>
+                            <%
+                            java.util.List<model.Report> reportsList = (java.util.List<model.Report>) request.getAttribute("reports");
+                            if (reportsList == null || reportsList.isEmpty()) {
+                            %>
                             <tr>
                                 <td colspan="3" class="text-center text-muted">Aucun lien de partage créé.</td>
                             </tr>
+                            <%
+                            } else {
+                                for (model.Report rep : reportsList) {
+                                    String baseUrl = request.getScheme() + "://" + request.getServerName() + ":" + request.getServerPort() + request.getContextPath();
+                                    String shareUrl = baseUrl + "/share?token=" + rep.getShareToken();
+                            %>
+                            <tr>
+                                <td>
+                                    <strong><%= rep.getName() %></strong><br>
+                                    <small class="text-muted">Filtres : <code><%= rep.getFiltersJson() %></code></small>
+                                </td>
+                                <td>
+                                    <a href="<%= shareUrl %>" target="_blank" class="text-info text-decoration-none"><%= shareUrl %></a>
+                                </td>
+                                <td>
+                                    <form action="<%= request.getContextPath() %>/reports" method="POST" style="display:inline;">
+                                        <input type="hidden" name="action" value="delete">
+                                        <input type="hidden" name="id" value="<%= rep.getId() %>">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Supprimer</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <%
+                                }
+                            }
+                            %>
                         </tbody>
                     </table>
                 </div>

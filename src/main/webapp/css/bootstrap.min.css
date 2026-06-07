@@ -91,6 +91,7 @@ h1, h2, h3, h4, h5, h6 {
     background-color: transparent !important;
     border-color: var(--border-color) !important;
     vertical-align: middle;
+    color: var(--text-main) !important;
 }
 
 .table-custom tbody tr:hover {

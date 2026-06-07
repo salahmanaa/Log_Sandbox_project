@@ -18,7 +18,8 @@ public class AuthFilter extends HttpFilter {
 
         // Exclude public paths from authentication check
         if (path.equals("/login") || path.equals("/register") || path.startsWith("/api/stats") 
-                || path.startsWith("/api/health") || path.startsWith("/css/") || path.startsWith("/js/")) {
+                || path.startsWith("/api/health") || path.startsWith("/css/") || path.startsWith("/js/")
+                || path.equals("/share") || path.startsWith("/share")) {
             chain.doFilter(request, response);
             return;
         }

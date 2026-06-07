@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Outfit', sans-serif; }
+        .table-custom td { color: var(--text-main) !important; }
         .nav-link.active {
             color: #3b82f6 !important;
             border-bottom: 2px solid #3b82f6;
@@ -75,13 +76,24 @@
         <div class="col-md-6">
             <div class="glass-card p-4">
                 <h5>Distribution des Niveaux de Log</h5>
-                <canvas id="levelChart" height="200"></canvas>
+                <canvas id="levelChart" height="200"
+                    data-info="<%= request.getAttribute("level_info") != null ? request.getAttribute("level_info") : 0 %>"
+                    data-warn="<%= request.getAttribute("level_warn") != null ? request.getAttribute("level_warn") : 0 %>"
+                    data-error="<%= request.getAttribute("level_error") != null ? request.getAttribute("level_error") : 0 %>"
+                    data-fatal="<%= request.getAttribute("level_fatal") != null ? request.getAttribute("level_fatal") : 0 %>"></canvas>
             </div>
         </div>
         <div class="col-md-6">
             <div class="glass-card p-4">
                 <h5>Nombre d'Erreurs par Jour</h5>
-                <canvas id="errorTrendChart" height="200"></canvas>
+                <canvas id="errorTrendChart" height="200"
+                    data-trend-1="<%= request.getAttribute("trend_1") != null ? request.getAttribute("trend_1") : 0 %>"
+                    data-trend-2="<%= request.getAttribute("trend_2") != null ? request.getAttribute("trend_2") : 0 %>"
+                    data-trend-3="<%= request.getAttribute("trend_3") != null ? request.getAttribute("trend_3") : 0 %>"
+                    data-trend-4="<%= request.getAttribute("trend_4") != null ? request.getAttribute("trend_4") : 0 %>"
+                    data-trend-5="<%= request.getAttribute("trend_5") != null ? request.getAttribute("trend_5") : 0 %>"
+                    data-trend-6="<%= request.getAttribute("trend_6") != null ? request.getAttribute("trend_6") : 0 %>"
+                    data-trend-7="<%= request.getAttribute("trend_7") != null ? request.getAttribute("trend_7") : 0 %>"></canvas>
             </div>
         </div>
     </div>
@@ -139,16 +151,17 @@
                 size: 12
             };
 
-            new Chart(document.getElementById('levelChart'), {
+            const levelEl = document.getElementById('levelChart');
+            new Chart(levelEl, {
                 type: 'doughnut',
                 data: {
                     labels: ['INFO', 'WARN', 'ERROR', 'FATAL'],
                     datasets: [{
                         data: [
-                            <%= request.getAttribute("level_info") != null ? request.getAttribute("level_info") : 0 %>,
-                            <%= request.getAttribute("level_warn") != null ? request.getAttribute("level_warn") : 0 %>,
-                            <%= request.getAttribute("level_error") != null ? request.getAttribute("level_error") : 0 %>,
-                            <%= request.getAttribute("level_fatal") != null ? request.getAttribute("level_fatal") : 0 %>
+                            parseInt(levelEl.dataset.info || 0),
+                            parseInt(levelEl.dataset.warn || 0),
+                            parseInt(levelEl.dataset.error || 0),
+                            parseInt(levelEl.dataset.fatal || 0)
                         ],
                         backgroundColor: ['#10b981', '#f59e0b', '#ef4444', '#b91c1c'],
                         borderWidth: 1,
@@ -165,20 +178,21 @@
                 }
             });
 
-            new Chart(document.getElementById('errorTrendChart'), {
+            const trendEl = document.getElementById('errorTrendChart');
+            new Chart(trendEl, {
                 type: 'line',
                 data: {
                     labels: ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'],
                     datasets: [{
                         label: 'Erreurs',
                         data: [
-                            <%= request.getAttribute("trend_1") != null ? request.getAttribute("trend_1") : 0 %>,
-                            <%= request.getAttribute("trend_2") != null ? request.getAttribute("trend_2") : 0 %>,
-                            <%= request.getAttribute("trend_3") != null ? request.getAttribute("trend_3") : 0 %>,
-                            <%= request.getAttribute("trend_4") != null ? request.getAttribute("trend_4") : 0 %>,
-                            <%= request.getAttribute("trend_5") != null ? request.getAttribute("trend_5") : 0 %>,
-                            <%= request.getAttribute("trend_6") != null ? request.getAttribute("trend_6") : 0 %>,
-                            <%= request.getAttribute("trend_7") != null ? request.getAttribute("trend_7") : 0 %>
+                            parseInt(trendEl.dataset.trend1 || 0),
+                            parseInt(trendEl.dataset.trend2 || 0),
+                            parseInt(trendEl.dataset.trend3 || 0),
+                            parseInt(trendEl.dataset.trend4 || 0),
+                            parseInt(trendEl.dataset.trend5 || 0),
+                            parseInt(trendEl.dataset.trend6 || 0),
+                            parseInt(trendEl.dataset.trend7 || 0)
                         ],
                         borderColor: '#3b82f6',
                         backgroundColor: 'rgba(59, 130, 246, 0.1)',

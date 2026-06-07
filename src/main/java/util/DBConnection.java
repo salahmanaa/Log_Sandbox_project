@@ -12,9 +12,9 @@ public class DBConnection {
         // Initialize pool skeleton
         try {
             HikariConfig config = new HikariConfig();
-            config.setJdbcUrl("jdbc:postgresql://localhost:5432/logsandbox");
+            config.setJdbcUrl("jdbc:postgresql://localhost:5432/postgres");
             config.setUsername("postgres");
-            config.setPassword("anass");
+            config.setPassword("salah");
             config.setMaximumPoolSize(10);
             config.setDriverClassName("org.postgresql.Driver");
             

@@ -62,7 +62,7 @@ src/
 Le projet est préconfiguré pour fonctionner avec **PostgreSQL**.
 
 ### 1. Initialisation de la Base de Données (pgAdmin ou psql)
-1. Ouvrez votre client PostgreSQL (comme **pgAdmin**) et créez une base de données nommée `logsandbox`.
+1. Ouvrez votre client PostgreSQL (comme **pgAdmin**) sur votre base de données nommée `postgres`.
 2. Ouvrez l'outil Query Tool sur cette base de données et exécutez le script SQL complet contenu dans [schema.sql](file:///c:/Users/ansac/OneDrive/Bureau/Log_Sandbox_project-main/schema.sql).
    * Ce script crée les tables requises : `users`, `log_sources`, `log_files`, `log_entries`, `reports` et `audit_logs`.
    * Il insère également les utilisateurs de test initiaux avec leurs empreintes de mot de passe BCrypt valides.
@@ -71,9 +71,9 @@ Le projet est préconfiguré pour fonctionner avec **PostgreSQL**.
 Les informations de connexion à la base de données sont définies dans [DBConnection.java](file:///c:/Users/ansac/OneDrive/Bureau/Log_Sandbox_project-main/src/main/java/util/DBConnection.java) :
 ```java
 HikariConfig config = new HikariConfig();
-config.setJdbcUrl("jdbc:postgresql://localhost:5432/logsandbox");
+config.setJdbcUrl("jdbc:postgresql://localhost:5432/postgres");
 config.setUsername("postgres");
-config.setPassword("anass"); // Configuré pour votre accès
+config.setPassword("salah"); // Configuré pour votre accès
 ```
 *(Ajustez le mot de passe et l'URL si vos paramètres PostgreSQL locaux diffèrent).*
 
@@ -93,11 +93,13 @@ Ouvrez votre navigateur et accédez à : **[http://localhost:9090/](http://local
 
 Vous serez redirigé vers l'interface de connexion. Utilisez les identifiants par défaut suivants :
 
-| Rôle | Nom d'utilisateur | Mot de passe |
-| :--- | :--- | :--- |
-| **Administrateur** | `admin` | `admin` |
-| **Analyste** | `analyste` | `analyste` |
-| **Observateur** | `viewer` | `viewer` |
+|        Rôle        | Nom d'utilisateur | Mot de passe |
+| :----------------- | :-----------------| :----------- |
+| **Administrateur** |      `admin`      |    `admin`   |
+|     **Analyste**   |     `analyste`    |  `analyste`  |
+|   **Observateur**  |      `viewer`     |   `viewer`   |
+|   **Observateur**  |      `user1`      |    `user1`   |
+|    **Analyste**    |      `user2`      |    `user2`   |
 
 ---
 

@@ -58,12 +58,49 @@ public class ReportServlet extends HttpServlet {
         }
 
         // Default: Forward to report management page
+        model.User currentUser = util.SessionUtil.getCurrentUser(request);
+        if (currentUser != null) {
+            dao.ReportDAO reportDAO = new dao.ReportDAO();
+            java.util.List<model.Report> reports = reportDAO.findByUserId(currentUser.getId());
+            request.setAttribute("reports", reports);
+        }
         request.getRequestDispatcher("/WEB-INF/jsp/reports.jsp").forward(request, response);
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // TODO: Handle report schedule creation or token generation for sharing
+        String action = request.getParameter("action");
+        model.User currentUser = util.SessionUtil.getCurrentUser(request);
+
+        if (currentUser != null) {
+            dao.ReportDAO reportDAO = new dao.ReportDAO();
+            if ("schedule".equals(action)) {
+                String reportName = request.getParameter("reportName");
+                String filtersJson = request.getParameter("filtersJson");
+
+                model.Report newReport = new model.Report();
+                newReport.setName(reportName);
+                newReport.setCreatedBy(currentUser.getId());
+                newReport.setCreatedAt(new java.sql.Timestamp(System.currentTimeMillis()));
+                newReport.setFiltersJson(filtersJson);
+                newReport.setShared(true);
+                newReport.setShareToken(java.util.UUID.randomUUID().toString());
+
+                reportDAO.create(newReport);
+            } else if ("delete".equals(action)) {
+                String idStr = request.getParameter("id");
+                if (idStr != null && !idStr.isEmpty()) {
+                    try {
+                        int reportId = Integer.parseInt(idStr);
+                        reportDAO.delete(reportId);
+                    } catch (NumberFormatException e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+        }
+
+        response.sendRedirect(request.getContextPath() + "/reports");
     }
 }
